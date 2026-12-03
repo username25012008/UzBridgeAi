@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UzBridge AI — Ovozli Huquqiy Yordamchi</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      max-width: 760px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    h1 { font-size: 1.6rem; margin-bottom: 6px; }
+    .sub { color: #94a3b8; margin-bottom: 24px; font-size: 0.95rem; }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button:hover { background: #1d4ed8; }
+    button.recording { background: #dc2626; }
+    button.secondary { background: #334155; font-weight: 400; font-size: 0.85rem; }
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 1rem;
+      margin-top: 10px;
+      resize: vertical;
+    }
+    .header-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .label { font-size: 0.8rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; }
+    .timer-badge {
+      background: #0f172a;
+      border: 1px solid #38bdf8;
+      color: #38bdf8;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .answer-text { font-size: 1.05rem; line-height: 1.6; white-space: pre-wrap; }
+    .sources { margin-top: 12px; font-size: 0.85rem; color: #38bdf8; }
+    .sources a { color: #7dd3fc; margin-right: 8px; }
+    .status { font-size: 0.9rem; color: #fbbf24; margin-top: 10px; }
+    audio { width: 100%; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <h1>UzBridge AI — Iste’molchilar huquqlari maslahatchisi</h1>
+  <div class="sub">O‘zbek tilida ovozli yoki matnli murojaat yuboring (RAG + Qonunchilik bazasi)</div>
+
+  <div class="card">
+    <div class="row">
+      <button id="recordBtn">🎙️ Ovoz yozish</button>
+      <button id="sendTextBtn">Matnni yuborish</button>
+      <button class="secondary" onclick="setSample('Internet do‘kondan telefon sotib oldim, ekrani ishlamayapti, sotuvchi pulimni qaytarmayapti.')">Namuna 1</button>
+      <button class="secondary" onclick="setSample('Kecha kiyim do‘konidan kurtka oldim, o‘lchami to‘g‘ri kelmadi, 10 kun ichida almashtirsam bo‘ladimi?')">Namuna 2</button>
+    </div>
+    <textarea id="queryInput" rows="3" placeholder="Shikoyatingizni yozing yoki mikrofondan foydalaning..."></textarea>
+    <div id="status" class="status"></div>
+  </div>
+
+  <div class="card" id="resultCard" style="display:none;">
+    <div class="header-line">
+      <div class="label">AI javobi (Matn va ovoz)</div>
+      <div id="timeBadge" class="timer-badge">⏱️ Javob vaqti: 0.00 s</div>
+    </div>
+    <div id="answerText" class="answer-text"></div>
+    <div id="sourcesBox" class="sources"></div>
+    <audio id="audioPlayer" controls></audio>
+  </div>
+
+  <script>
+    const recordBtn = document.getElementById("recordBtn");
+    const sendTextBtn = document.getElementById("sendTextBtn");
+    const queryInput = document.getElementById("queryInput");
+    const statusEl = document.getElementById("status");
+    const resultCard = document.getElementById("resultCard");
+    const answerText = document.getElementById("answerText");
+    const sourcesBox = document.getElementById("sourcesBox");
+    const audioPlayer = document.getElementById("audioPlayer");
+    const timeBadge = document.getElementById("timeBadge");
+
+    let mediaRecorder;
+    let audioChunks = [];
+    let isRecording = false;
+
+    function setSample(text) {
+      queryInput.value = text;
+      processQuery(text, null);
+    }
+
+    recordBtn.onclick = async () => {
+      if (!isRecording) {
+        try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        mediaRecorder = new MediaRecorder(stream);
+        audioChunks = [];
+        mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+        mediaRecorder.onstop = async () => {
+          const blob = new Blob(audioChunks, { type: "audio/webm" });
+          stream.getTracks().forEach(track => track.stop());
+          await sendAudioToSTT(blob);
+        };
+        mediaRecorder.start();
+        isRecording = true;
+        recordBtn.textContent = "⏹️ To‘xtatish";
+        recordBtn.classList.add("recording");
+        statusEl.textContent = "Ovoz yozilmoqda...";
+        } catch (error) {
+          statusEl.textContent = "Mikrofonga ruxsat berilmadi yoki brauzer ovoz yozishni qo‘llamaydi.";
+        }
+      } else {
+        mediaRecorder.stop();
+        isRecording = false;
+        recordBtn.textContent = "🎙️ Ovoz yozish";
+        recordBtn.classList.remove("recording");
+        statusEl.textContent = "Ovoz matnga aylantirilmoqda (STT)...";
+      }
+    };
+
+    async function sendAudioToSTT(blob) {
+      if (!blob.size) { statusEl.textContent = "Ovoz yozuvi bo‘sh."; return; }
+      const fd = new FormData();
+      fd.append("audio", blob, "voice.webm");
+      let res, data;
+      try {
+        res = await fetch("/api/stt", { method: "POST", body: fd });
+        data = await res.json();
+      } catch (error) { statusEl.textContent = "Serverga ulanib bo‘lmadi."; return; }
+      if (!res.ok) {
+        statusEl.textContent = "Xatolik: " + data.detail;
+        return;
+      }
+      const recognized = (data.recognized_text || "").trim();
+      if (!recognized) {
+        statusEl.textContent = "Ovoz qabul qilindi, lekin nutq aniqlanmadi. Mikrofonni yaqinroq tutib, qayta yozing.";
+        return;
+      }
+      queryInput.value = recognized;
+      await processQuery(recognized, data.stt_time_sec);
+    }
+
+    sendTextBtn.onclick = () => {
+      const text = queryInput.value.trim();
+      if (text) processQuery(text, null);
+    };
+
+    async function processQuery(text, sttTime) {
+      statusEl.textContent = "Qonunlar bazasidan qidirilmoqda va javob tayyorlanmoqda...";
+      resultCard.style.display = "none";
+      sendTextBtn.disabled = true;
+      recordBtn.disabled = true;
+      try {
+      const askRes = await fetch("/api/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text })
+      });
+      const askData = await askRes.json();
+      if (!askRes.ok) {
+        statusEl.textContent = "Xatolik: " + askData.detail;
+        return;
+      }
+
+      answerText.textContent = askData.response;
+      sourcesBox.textContent = askData.sources.length
+        ? "Asos: " + askData.sources.map(s => `${s.law} (${s.article})`).join(", ")
+        : "";
+      sourcesBox.replaceChildren(...askData.sources.map(s => {
+        const link = document.createElement("a");
+        link.href = s.url; link.target = "_blank"; link.rel = "noopener noreferrer";
+        link.textContent = `${s.law} (${s.article}) ↗`;
+        return link;
+      }));
+
+      // Отображаем время AI (и STT, если использовался микрофон)
+      let badgeText = `⏱️ AI javobi: ${askData.ai_time_sec} s`;
+      if (sttTime !== null) {
+        badgeText = `🎙️ STT: ${sttTime} s  |  ${badgeText}`;
+      }
+      timeBadge.textContent = badgeText;
+      resultCard.style.display = "block";
+
+      statusEl.textContent = "Ovozli javob sintez qilinmoqda (TTS)...";
+      const ttsRes = await fetch("/api/tts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: askData.response })
+      });
+      if (ttsRes.ok) {
+        const ttsTime = ttsRes.headers.get("X-TTS-Time");
+        if (ttsTime) {
+          timeBadge.textContent += `  |  🔊 TTS: ${ttsTime} s`;
+        }
+        const audioBlob = await ttsRes.blob();
+        audioPlayer.src = URL.createObjectURL(audioBlob);
+        audioPlayer.play();
+      }
+      statusEl.textContent = "Tayyor!";
+      } catch (error) {
+        statusEl.textContent = "So‘rov bajarilmadi. Server ulanishini tekshirib, qayta urinib ko‘ring.";
+      } finally {
+        sendTextBtn.disabled = false;
+        recordBtn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>

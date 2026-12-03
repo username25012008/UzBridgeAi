@@ -1,0 +1,99 @@
+{
+  "version": "5.0-demo",
+  "states": [
+    {
+      "state": "CALL_RECEIVED",
+      "description_uz": "Asterisk avtomatik qabul qiladi.",
+      "owner": "Backend"
+    },
+    {
+      "state": "DETECT_INTENT",
+      "description_uz": "AI ekanini bildiradi; maslahat yoki murojaatni aniqlaydi.",
+      "owner": "LLM + backend"
+    },
+    {
+      "state": "CONSULTATION",
+      "description_uz": "RAG asosida sodda javob; shaxsiy ma’lumot so‘ralmaydi.",
+      "owner": "LLM + RAG"
+    },
+    {
+      "state": "IDENTIFY_ISSUE",
+      "description_uz": "Muammo mazmuni, soha va vakolat dastlabki tekshiruvi.",
+      "owner": "Classifier + backend"
+    },
+    {
+      "state": "PRIVACY_CHECK",
+      "description_uz": "Ruxsat va zarur maydonlarni tekshirish; demo ma’lumotlar.",
+      "owner": "Backend"
+    },
+    {
+      "state": "COLLECT_IDENTITY",
+      "description_uz": "Pasport seriya/raqami va tug‘ilgan sana.",
+      "owner": "STT + validator"
+    },
+    {
+      "state": "ONEID_LOOKUP",
+      "description_uz": "Sintetik bazadan mos yozuv; topilmasa operator.",
+      "owner": "Backend"
+    },
+    {
+      "state": "CONFIRM_ADDRESS",
+      "description_uz": "Manzilni to‘liq o‘qish; o‘zgarsa actual_address.",
+      "owner": "Backend + TTS"
+    },
+    {
+      "state": "COLLECT_PROFILE",
+      "description_uz": "Bog‘lanish telefoni, qo‘shimcha raqam, bandlik; ruxsat bo‘lsa nogironlik.",
+      "owner": "Dialog manager"
+    },
+    {
+      "state": "COLLECT_COMPLAINT",
+      "description_uz": "Soha bo‘yicha yetishmayotgan faktlarni so‘rash.",
+      "owner": "LLM + question bank"
+    },
+    {
+      "state": "PREVIOUS_APPEAL",
+      "description_uz": "Avval murojaat bo‘lganmi? Ha bo‘lsa tashkilot, vaqt, javob, hujjatlar.",
+      "owner": "Dialog manager"
+    },
+    {
+      "state": "CHECK_EVIDENCE",
+      "description_uz": "Savdoda chek va muqobil dalillar; chek berilmagan bo‘lsa Soliq yo‘nalishi alohida.",
+      "owner": "Rules"
+    },
+    {
+      "state": "FORMALIZE_COMPLAINT",
+      "description_uz": "Asl nutqni saqlab, rasmiy xolis mazmun va talab yaratish.",
+      "owner": "LLM"
+    },
+    {
+      "state": "CONFIRM_CARD",
+      "description_uz": "Mazmun va yuborishga rozilikni tasdiqlash.",
+      "owner": "Dialog manager"
+    },
+    {
+      "state": "EXPLAIN_RIGHTS",
+      "description_uz": "Tekshirilgan RAG manbalaridan huquq va majburiyatlarni izohlash.",
+      "owner": "LLM + RAG"
+    },
+    {
+      "state": "PENDING_REVIEW",
+      "description_uz": "Kartochka mas’ul xodim tekshiruviga tayyor; rasmiy raqam hali yo‘q.",
+      "owner": "Backend"
+    },
+    {
+      "state": "REDIRECT / HANDOFF",
+      "description_uz": "Vakolat tashqarisida, noaniqlikda yoki xavfda mos yo‘nalish/operator.",
+      "owner": "Backend"
+    }
+  ],
+  "rules": {
+    "one_question_per_turn": true,
+    "skip_known_fields": true,
+    "consultation_no_pii": true,
+    "emergency_first": true,
+    "lookup_demo_only": true,
+    "no_auto_reject_without_receipt": true,
+    "no_automatic_official_registration": true
+  }
+}

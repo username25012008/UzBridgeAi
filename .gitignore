@@ -1,0 +1,15 @@
+.venv/
+**/.venv/
+**/__pycache__/
+*.pyc
+node_modules/
+dist/
+.env
+**/.env
+*.db
+*.sqlite3
+asterisk/runtime/
+asterisk/uzbridge.ini
+asterisk/sip-auth.conf
+asterisk/pending/
+voice/data/*.index

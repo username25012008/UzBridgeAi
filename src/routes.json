@@ -1,0 +1,43 @@
+{
+  "operator": {
+    "dashboard": "/operator/dashboard",
+    "incoming": "/operator/incoming",
+    "active-call": "/operator/active-call",
+    "history": "/operator/history",
+    "complaints": "/operator/complaints",
+    "stats": "/operator/stats",
+    "profile": "/operator/profile"
+  },
+  "director": {
+    "dashboard": "/director/dashboard",
+    "approvals": "/director/approvals",
+    "complaints": "/director/complaints",
+    "organizations": "/organizations",
+    "routing": "/settings/routing",
+    "monitoring": "/director/monitoring",
+    "activity": "/director/activity",
+    "reports": "/director/reports",
+    "notifications": "/director/notifications",
+    "profile": "/director/profile"
+  },
+  "manager": {
+    "dashboard": "/manager/dashboard",
+    "calls": "/manager/calls",
+    "complaints": "/manager/complaints",
+    "approvals": "/manager/approvals",
+    "citizens": "/manager/citizens",
+    "ai": "/manager/ai",
+    "operators": "/manager/operators",
+    "legal": "/manager/legal",
+    "organizations": "/manager/organizations",
+    "reports": "/manager/reports",
+    "notifications": "/manager/notifications",
+    "settings": "/manager/settings",
+    "profile": "/manager/profile"
+  },
+  "other": [
+    "/",
+    "/login",
+    "/director/routing"
+  ]
+}

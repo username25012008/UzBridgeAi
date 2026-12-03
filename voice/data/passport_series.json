@@ -1,0 +1,76 @@
+{
+  "title": "UzBridge telefon xizmatida pasport seriyasini kiritish",
+  "instruction": "Pasport seriyasini ovoz bilan ayting. Masalan, «A de» deyilsa, AD deb yoziladi. Keyin pasport raqamini ayting.",
+  "series": [
+    {
+      "code": "AD",
+      "spoken": "A de",
+      "aliases": [
+        "ad",
+        "ade",
+        "adey",
+        "adi",
+        "adiy",
+        "adib"
+      ]
+    },
+    {
+      "code": "AA",
+      "spoken": "A a yoki ikkita A",
+      "aliases": [
+        "aa",
+        "aaa",
+        "ikkitaa",
+        "ikkia",
+        "qosha",
+        "jufta",
+        "aikkimarta"
+      ],
+      "number_prefixes": [
+        "ikkita"
+      ],
+      "isolated_aliases": [
+        "ikkita"
+      ]
+    },
+    {
+      "code": "AB",
+      "spoken": "A be",
+      "aliases": [
+        "ab",
+        "abe",
+        "abey",
+        "abi"
+      ]
+    },
+    {
+      "code": "AE",
+      "spoken": "A e",
+      "aliases": [
+        "ae",
+        "aey"
+      ],
+      "number_prefixes": [
+        "ayni"
+      ],
+      "isolated_aliases": [
+        "ai"
+      ]
+    },
+    {
+      "code": "AF",
+      "spoken": "A ef",
+      "aliases": [
+        "af",
+        "aef",
+        "afe"
+      ],
+      "number_prefixes": [
+        "aes"
+      ],
+      "isolated_aliases": [
+        "aif"
+      ]
+    }
+  ]
+}

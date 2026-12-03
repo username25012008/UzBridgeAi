@@ -1,0 +1,4 @@
+{
+  "corpus_sha256": "afdbfa0fe706859d7c52ca00fcf80f2aac69e5248168c407097f922167b92ac4",
+  "embedding_model": "bge-m3:latest"
+}

@@ -1,0 +1,743 @@
+{
+  "version": "5.0-demo",
+  "language": "uz-Latn",
+  "note": "Project question bank; not the official 1159 classifier. Question selection must be constrained by backend state and verified rules. No legal corpus included.",
+  "questions": [
+    {
+      "id": "INTENT",
+      "field": "intent",
+      "question_uz": "Siz ma’lumot olmoqchimisiz yoki rasmiy murojaat qoldirmoqchimisiz?",
+      "scope": "COMMON",
+      "condition": "ASK_IF_MISSING_AND_NEEDED; personal fields only after scope and consent; demographic fields only if authorized"
+    },
+    {
+      "id": "ISSUE",
+      "field": "issue_description",
+      "question_uz": "Muammo nimadan iborat?",
+      "scope": "COMMON",
+      "condition": "ASK_IF_MISSING_AND_NEEDED; personal fields only after scope and consent; demographic fields only if authorized"
+    },
+    {
+      "id": "DEMAND",
+      "field": "demand",
+      "question_uz": "Ushbu muammoni qanday hal qilib berishlarini xohlaysiz?",
+      "scope": "COMMON",
+      "condition": "ASK_IF_MISSING_AND_NEEDED; personal fields only after scope and consent; demographic fields only if authorized"
+    },
+    {
+      "id": "APPEAL_CONFIRM",
+      "field": "registration_requested",
+      "question_uz": "Rasmiy murojaat qoldirishni xohlaysizmi?",
+      "scope": "COMMON",
+      "condition": "ASK_IF_MISSING_AND_NEEDED; personal fields only after scope and consent; demographic fields only if authorized"
+    },
+    {
+      "id": "ALT_PHONE",
+      "field": "additional_phone",
+      "question_uz": "Qo‘shimcha bog‘lanish raqamingiz bormi?",
+      "scope": "COMMON",
+      "condition": "ASK_IF_MISSING_AND_NEEDED; personal fields only after scope and consent; demographic fields only if authorized"
+    },
+    {
+      "id": "CONFIRM",
+      "field": "information_confirmed",
+      "question_uz": "Murojaatingiz mazmunini to‘g‘ri qayd etdimmi?",
+      "scope": "COMMON",
+      "condition": "ASK_IF_MISSING_AND_NEEDED; personal fields only after scope and consent; demographic fields only if authorized"
+    },
+    {
+      "id": "S01-Q01",
+      "field": "last_delivery",
+      "question_uz": "Gaz balloni oxirgi marta qachon yetkazilgan?",
+      "scope": "SECTOR",
+      "sector": "COMMUNAL_SERVICES",
+      "subcategory": "GAS_SUPPLY",
+      "issue": "LPG_DELIVERY_DELAY",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S01-Q02",
+      "field": "supplier",
+      "question_uz": "Gaz yetkazib beruvchi tashkilot nomi ma’lummi?",
+      "scope": "SECTOR",
+      "sector": "COMMUNAL_SERVICES",
+      "subcategory": "GAS_SUPPLY",
+      "issue": "LPG_DELIVERY_DELAY",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S01-Q03",
+      "field": "previous_contact",
+      "question_uz": "Bu masala bo‘yicha yetkazib beruvchiga oldin murojaat qilganmisiz?",
+      "scope": "SECTOR",
+      "sector": "COMMUNAL_SERVICES",
+      "subcategory": "GAS_SUPPLY",
+      "issue": "LPG_DELIVERY_DELAY",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S01-Q04",
+      "field": "evidence",
+      "question_uz": "Gaz yetkazilishi yoki to‘lovga oid hujjatlaringiz bormi?",
+      "scope": "SECTOR",
+      "sector": "COMMUNAL_SERVICES",
+      "subcategory": "GAS_SUPPLY",
+      "issue": "LPG_DELIVERY_DELAY",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S02-Q01",
+      "field": "billing_period",
+      "question_uz": "Noto‘g‘ri hisob-kitob qaysi oy uchun chiqarilgan?",
+      "scope": "SECTOR",
+      "sector": "COMMUNAL_SERVICES",
+      "subcategory": "ELECTRICITY",
+      "issue": "BILLING_DISPUTE",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S02-Q02",
+      "field": "disputed_amount",
+      "question_uz": "Qancha miqdordagi hisob-kitobdan norozisiz?",
+      "scope": "SECTOR",
+      "sector": "COMMUNAL_SERVICES",
+      "subcategory": "ELECTRICITY",
+      "issue": "BILLING_DISPUTE",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S02-Q03",
+      "field": "meter_reading",
+      "question_uz": "Hisoblagich ko‘rsatkichlarini qayd etganmisiz?",
+      "scope": "SECTOR",
+      "sector": "COMMUNAL_SERVICES",
+      "subcategory": "ELECTRICITY",
+      "issue": "BILLING_DISPUTE",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S02-Q04",
+      "field": "evidence",
+      "question_uz": "Hisob-kitob yoki to‘lovni tasdiqlovchi hujjat bormi?",
+      "scope": "SECTOR",
+      "sector": "COMMUNAL_SERVICES",
+      "subcategory": "ELECTRICITY",
+      "issue": "BILLING_DISPUTE",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S03-Q01",
+      "field": "start_date",
+      "question_uz": "Suv ta’minotidagi muammo qachondan beri davom etmoqda?",
+      "scope": "SECTOR",
+      "sector": "COMMUNAL_SERVICES",
+      "subcategory": "WATER_SUPPLY",
+      "issue": "SERVICE_INTERRUPTION",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S03-Q02",
+      "field": "scope",
+      "question_uz": "Faqat xonadoningizdami yoki qo‘shnilarda ham suv yo‘qmi?",
+      "scope": "SECTOR",
+      "sector": "COMMUNAL_SERVICES",
+      "subcategory": "WATER_SUPPLY",
+      "issue": "SERVICE_INTERRUPTION",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S03-Q03",
+      "field": "billing",
+      "question_uz": "Suv yetkazilmagan davr uchun to‘lov hisoblanganmi?",
+      "scope": "SECTOR",
+      "sector": "COMMUNAL_SERVICES",
+      "subcategory": "WATER_SUPPLY",
+      "issue": "SERVICE_INTERRUPTION",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S03-Q04",
+      "field": "previous_contact",
+      "question_uz": "Suv ta’minoti tashkilotiga murojaat qilganmisiz?",
+      "scope": "SECTOR",
+      "sector": "COMMUNAL_SERVICES",
+      "subcategory": "WATER_SUPPLY",
+      "issue": "SERVICE_INTERRUPTION",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S04-Q01",
+      "field": "start_date",
+      "question_uz": "Isitishdagi muammo qachondan beri davom etmoqda?",
+      "scope": "SECTOR",
+      "sector": "COMMUNAL_SERVICES",
+      "subcategory": "HEATING",
+      "issue": "POOR_HEATING",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S04-Q02",
+      "field": "scope",
+      "question_uz": "Muammo faqat xonadoningizdami yoki butun uydami?",
+      "scope": "SECTOR",
+      "sector": "COMMUNAL_SERVICES",
+      "subcategory": "HEATING",
+      "issue": "POOR_HEATING",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S04-Q03",
+      "field": "evidence",
+      "question_uz": "Harorat o‘lchovi yoki dalolatnoma bormi?",
+      "scope": "SECTOR",
+      "sector": "COMMUNAL_SERVICES",
+      "subcategory": "HEATING",
+      "issue": "POOR_HEATING",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S04-Q04",
+      "field": "previous_contact",
+      "question_uz": "Isitish xizmatini ko‘rsatuvchi tashkilotga murojaat qilganmisiz?",
+      "scope": "SECTOR",
+      "sector": "COMMUNAL_SERVICES",
+      "subcategory": "HEATING",
+      "issue": "POOR_HEATING",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S05-Q01",
+      "field": "seller",
+      "question_uz": "Qaysi avtosalon bilan shartnoma tuzgansiz?",
+      "scope": "SECTOR",
+      "sector": "TRANSPORT",
+      "subcategory": "CAR_DEALER",
+      "issue": "DELIVERY_DELAY",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S05-Q02",
+      "field": "contract",
+      "question_uz": "Avtomobil xaridi bo‘yicha shartnomangiz bormi?",
+      "scope": "SECTOR",
+      "sector": "TRANSPORT",
+      "subcategory": "CAR_DEALER",
+      "issue": "DELIVERY_DELAY",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S05-Q03",
+      "field": "delivery_deadline",
+      "question_uz": "Shartnomada yetkazib berish muddati qachon deb ko‘rsatilgan?",
+      "scope": "SECTOR",
+      "sector": "TRANSPORT",
+      "subcategory": "CAR_DEALER",
+      "issue": "DELIVERY_DELAY",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S05-Q04",
+      "field": "payment",
+      "question_uz": "Avtomobil uchun qancha to‘lagansiz?",
+      "scope": "SECTOR",
+      "sector": "TRANSPORT",
+      "subcategory": "CAR_DEALER",
+      "issue": "DELIVERY_DELAY",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S05-Q05",
+      "field": "evidence",
+      "question_uz": "To‘lovni tasdiqlovchi hujjat bormi?",
+      "scope": "SECTOR",
+      "sector": "TRANSPORT",
+      "subcategory": "CAR_DEALER",
+      "issue": "DELIVERY_DELAY",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S06-Q01",
+      "field": "purchase_date",
+      "question_uz": "Avtomobilni qachon sotib olgansiz?",
+      "scope": "SECTOR",
+      "sector": "TRANSPORT",
+      "subcategory": "CAR_WARRANTY",
+      "issue": "WARRANTY_REPAIR",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S06-Q02",
+      "field": "defect",
+      "question_uz": "Avtomobilda qanday nosozlik paydo bo‘ldi?",
+      "scope": "SECTOR",
+      "sector": "TRANSPORT",
+      "subcategory": "CAR_WARRANTY",
+      "issue": "WARRANTY_REPAIR",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S06-Q03",
+      "field": "warranty",
+      "question_uz": "Kafolat hujjatingiz bormi?",
+      "scope": "SECTOR",
+      "sector": "TRANSPORT",
+      "subcategory": "CAR_WARRANTY",
+      "issue": "WARRANTY_REPAIR",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S06-Q04",
+      "field": "seller_response",
+      "question_uz": "Servis markazi sizga qanday javob berdi?",
+      "scope": "SECTOR",
+      "sector": "TRANSPORT",
+      "subcategory": "CAR_WARRANTY",
+      "issue": "WARRANTY_REPAIR",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S07-Q01",
+      "field": "product",
+      "question_uz": "Qanday mahsulot sotib olgansiz?",
+      "scope": "SECTOR",
+      "sector": "TRADE",
+      "subcategory": "ELECTRONICS",
+      "issue": "DEFECTIVE_GOODS",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S07-Q02",
+      "field": "seller",
+      "question_uz": "Mahsulotni qaysi do‘kondan sotib oldingiz?",
+      "scope": "SECTOR",
+      "sector": "TRADE",
+      "subcategory": "ELECTRONICS",
+      "issue": "DEFECTIVE_GOODS",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S07-Q03",
+      "field": "purchase_date",
+      "question_uz": "Mahsulotni qachon xarid qilgansiz?",
+      "scope": "SECTOR",
+      "sector": "TRADE",
+      "subcategory": "ELECTRONICS",
+      "issue": "DEFECTIVE_GOODS",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S07-Q04",
+      "field": "defect",
+      "question_uz": "Mahsulotda qanday nuqson aniqlandi?",
+      "scope": "SECTOR",
+      "sector": "TRADE",
+      "subcategory": "ELECTRONICS",
+      "issue": "DEFECTIVE_GOODS",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S07-Q05",
+      "field": "receipt",
+      "question_uz": "Fiskal yoki elektron chekingiz bormi?",
+      "scope": "SECTOR",
+      "sector": "TRADE",
+      "subcategory": "ELECTRONICS",
+      "issue": "DEFECTIVE_GOODS",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S07-Q06",
+      "field": "other_evidence",
+      "question_uz": "Xaridni tasdiqlovchi bank to‘lovi, shartnoma yoki boshqa dalil bormi?",
+      "scope": "SECTOR",
+      "sector": "TRADE",
+      "subcategory": "ELECTRONICS",
+      "issue": "DEFECTIVE_GOODS",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S07-Q07",
+      "field": "seller_response",
+      "question_uz": "Sotuvchi qanday javob berdi?",
+      "scope": "SECTOR",
+      "sector": "TRADE",
+      "subcategory": "ELECTRONICS",
+      "issue": "DEFECTIVE_GOODS",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S08-Q01",
+      "field": "seller",
+      "question_uz": "Qaysi internet-do‘kon yoki platformadan buyurtma bergansiz?",
+      "scope": "SECTOR",
+      "sector": "TRADE",
+      "subcategory": "ECOMMERCE",
+      "issue": "NON_DELIVERY",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S08-Q02",
+      "field": "order_date",
+      "question_uz": "Buyurtmani qachon rasmiylashtirgansiz?",
+      "scope": "SECTOR",
+      "sector": "TRADE",
+      "subcategory": "ECOMMERCE",
+      "issue": "NON_DELIVERY",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S08-Q03",
+      "field": "delivery_deadline",
+      "question_uz": "Yetkazish uchun qanday muddat ko‘rsatilgan?",
+      "scope": "SECTOR",
+      "sector": "TRADE",
+      "subcategory": "ECOMMERCE",
+      "issue": "NON_DELIVERY",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S08-Q04",
+      "field": "payment",
+      "question_uz": "Buyurtma uchun oldindan to‘lov qilganmisiz?",
+      "scope": "SECTOR",
+      "sector": "TRADE",
+      "subcategory": "ECOMMERCE",
+      "issue": "NON_DELIVERY",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S08-Q05",
+      "field": "evidence",
+      "question_uz": "Buyurtma raqami, yozishma yoki elektron to‘lov hujjati bormi?",
+      "scope": "SECTOR",
+      "sector": "TRADE",
+      "subcategory": "ECOMMERCE",
+      "issue": "NON_DELIVERY",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S09-Q01",
+      "field": "contractor",
+      "question_uz": "Ta’mirlash ishini kim bajargan?",
+      "scope": "SECTOR",
+      "sector": "CONSTRUCTION",
+      "subcategory": "REPAIR_SERVICES",
+      "issue": "POOR_QUALITY",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S09-Q02",
+      "field": "contract",
+      "question_uz": "Ish bo‘yicha shartnoma tuzilganmi?",
+      "scope": "SECTOR",
+      "sector": "CONSTRUCTION",
+      "subcategory": "REPAIR_SERVICES",
+      "issue": "POOR_QUALITY",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S09-Q03",
+      "field": "defect",
+      "question_uz": "Bajarilgan ishning qaysi joyida kamchilik bor?",
+      "scope": "SECTOR",
+      "sector": "CONSTRUCTION",
+      "subcategory": "REPAIR_SERVICES",
+      "issue": "POOR_QUALITY",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S09-Q04",
+      "field": "payment",
+      "question_uz": "Ish uchun qancha to‘lagansiz?",
+      "scope": "SECTOR",
+      "sector": "CONSTRUCTION",
+      "subcategory": "REPAIR_SERVICES",
+      "issue": "POOR_QUALITY",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S09-Q05",
+      "field": "evidence",
+      "question_uz": "Rasm, dalolatnoma yoki to‘lov hujjati bormi?",
+      "scope": "SECTOR",
+      "sector": "CONSTRUCTION",
+      "subcategory": "REPAIR_SERVICES",
+      "issue": "POOR_QUALITY",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S10-Q01",
+      "field": "provider",
+      "question_uz": "Qaysi mobil operator xizmatidan foydalanasiz?",
+      "scope": "SECTOR",
+      "sector": "COMMUNICATIONS",
+      "subcategory": "MOBILE_SERVICES",
+      "issue": "UNAUTHORIZED_CHARGE",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S10-Q02",
+      "field": "service",
+      "question_uz": "Qaysi xizmat uchun pul yechilgan?",
+      "scope": "SECTOR",
+      "sector": "COMMUNICATIONS",
+      "subcategory": "MOBILE_SERVICES",
+      "issue": "UNAUTHORIZED_CHARGE",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S10-Q03",
+      "field": "start_date",
+      "question_uz": "Pul qachondan beri yechilyapti?",
+      "scope": "SECTOR",
+      "sector": "COMMUNICATIONS",
+      "subcategory": "MOBILE_SERVICES",
+      "issue": "UNAUTHORIZED_CHARGE",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S10-Q04",
+      "field": "consent",
+      "question_uz": "Bu xizmatni o‘zingiz ulaganmisiz?",
+      "scope": "SECTOR",
+      "sector": "COMMUNICATIONS",
+      "subcategory": "MOBILE_SERVICES",
+      "issue": "UNAUTHORIZED_CHARGE",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S10-Q05",
+      "field": "evidence",
+      "question_uz": "Hisob tafsiloti yoki SMS xabari bormi?",
+      "scope": "SECTOR",
+      "sector": "COMMUNICATIONS",
+      "subcategory": "MOBILE_SERVICES",
+      "issue": "UNAUTHORIZED_CHARGE",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S11-Q01",
+      "field": "ad_location",
+      "question_uz": "Reklamani qayerda ko‘rgansiz?",
+      "scope": "SECTOR",
+      "sector": "ADVERTISING",
+      "subcategory": "MISLEADING_ADS",
+      "issue": "FALSE_DISCOUNT",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S11-Q02",
+      "field": "advertiser",
+      "question_uz": "Reklama qaysi tashkilotga tegishli?",
+      "scope": "SECTOR",
+      "sector": "ADVERTISING",
+      "subcategory": "MISLEADING_ADS",
+      "issue": "FALSE_DISCOUNT",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S11-Q03",
+      "field": "promise",
+      "question_uz": "Reklamada nima va’da qilingan edi?",
+      "scope": "SECTOR",
+      "sector": "ADVERTISING",
+      "subcategory": "MISLEADING_ADS",
+      "issue": "FALSE_DISCOUNT",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S11-Q04",
+      "field": "actual",
+      "question_uz": "Amalda qanday shart taklif qilindi?",
+      "scope": "SECTOR",
+      "sector": "ADVERTISING",
+      "subcategory": "MISLEADING_ADS",
+      "issue": "FALSE_DISCOUNT",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S11-Q05",
+      "field": "evidence",
+      "question_uz": "Reklamaning rasmi yoki havolasi bormi?",
+      "scope": "SECTOR",
+      "sector": "ADVERTISING",
+      "subcategory": "MISLEADING_ADS",
+      "issue": "FALSE_DISCOUNT",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S12-Q01",
+      "field": "bank",
+      "question_uz": "Qaysi bank xizmatidan foydalanasiz?",
+      "scope": "SECTOR",
+      "sector": "FINANCIAL_SERVICES",
+      "subcategory": "BANKING",
+      "issue": "DISPUTED_FEE",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S12-Q02",
+      "field": "fee",
+      "question_uz": "Qaysi to‘lov yoki komissiyadan norozisiz?",
+      "scope": "SECTOR",
+      "sector": "FINANCIAL_SERVICES",
+      "subcategory": "BANKING",
+      "issue": "DISPUTED_FEE",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S12-Q03",
+      "field": "contract",
+      "question_uz": "Bu to‘lov shartnomada ko‘rsatilganmi?",
+      "scope": "SECTOR",
+      "sector": "FINANCIAL_SERVICES",
+      "subcategory": "BANKING",
+      "issue": "DISPUTED_FEE",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S12-Q04",
+      "field": "evidence",
+      "question_uz": "Shartnoma yoki hisob ko‘chirmasi bormi?",
+      "scope": "SECTOR",
+      "sector": "FINANCIAL_SERVICES",
+      "subcategory": "BANKING",
+      "issue": "DISPUTED_FEE",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S12-Q05",
+      "field": "previous_contact",
+      "question_uz": "Bankka bu masala bo‘yicha murojaat qilganmisiz?",
+      "scope": "SECTOR",
+      "sector": "FINANCIAL_SERVICES",
+      "subcategory": "BANKING",
+      "issue": "DISPUTED_FEE",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S13-Q01",
+      "field": "seller",
+      "question_uz": "Qaysi kafe yoki restoranda bu holat yuz berdi?",
+      "scope": "SECTOR",
+      "sector": "TRADE",
+      "subcategory": "PUBLIC_CATERING",
+      "issue": "UNEXPECTED_FEE",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S13-Q02",
+      "field": "fee",
+      "question_uz": "Qanday qo‘shimcha to‘lov hisoblandi?",
+      "scope": "SECTOR",
+      "sector": "TRADE",
+      "subcategory": "PUBLIC_CATERING",
+      "issue": "UNEXPECTED_FEE",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S13-Q03",
+      "field": "disclosure",
+      "question_uz": "To‘lov haqida buyurtmadan oldin xabar berilganmi?",
+      "scope": "SECTOR",
+      "sector": "TRADE",
+      "subcategory": "PUBLIC_CATERING",
+      "issue": "UNEXPECTED_FEE",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "S13-Q04",
+      "field": "evidence",
+      "question_uz": "Menyu yoki chek saqlanganmi?",
+      "scope": "SECTOR",
+      "sector": "TRADE",
+      "subcategory": "PUBLIC_CATERING",
+      "issue": "UNEXPECTED_FEE",
+      "condition": "ASK_IF_MISSING_AND_RELEVANT; other_evidence after missing receipt or relevant gap"
+    },
+    {
+      "id": "PASSPORT",
+      "field": "applicant.passport_number",
+      "question_uz": "Pasportingiz yoki ID-kartangiz seriyasi va raqamini ayting.",
+      "scope": "COMMON",
+      "condition": "AUTHORIZED_APPEAL_ONLY; ASK_IF_MISSING"
+    },
+    {
+      "id": "BIRTH_DATE",
+      "field": "applicant.birth_date",
+      "question_uz": "Tug‘ilgan kuningiz, oyingiz va yilingizni ayting.",
+      "scope": "COMMON",
+      "condition": "AUTHORIZED_APPEAL_ONLY; ASK_IF_MISSING"
+    },
+    {
+      "id": "ADDRESS_CONFIRM",
+      "field": "applicant.address_confirmed",
+      "question_uz": "Rahmat. Bazadagi ma’lumotlarga ko‘ra, yashash manzilingiz {full_address}. Ushbu yashash manzilingiz hozir ham to‘g‘rimi?",
+      "scope": "COMMON",
+      "condition": "DEMO_LOOKUP_FOUND_OR_AUTHENTICATED; ASK_IF_MISSING"
+    },
+    {
+      "id": "ACTUAL_ADDRESS",
+      "field": "applicant.actual_address",
+      "question_uz": "Hozirgi yashash manzilingizni ayting.",
+      "scope": "COMMON",
+      "condition": "ADDRESS_NOT_CONFIRMED; ASK_IF_MISSING"
+    },
+    {
+      "id": "PHONE",
+      "field": "applicant.phone",
+      "question_uz": "Siz bilan bog‘lanish uchun telefon raqamingizni ayting.",
+      "scope": "COMMON",
+      "condition": "AUTHORIZED_APPEAL_ONLY; ASK_IF_MISSING"
+    },
+    {
+      "id": "EMPLOYMENT",
+      "field": "applicant.employment_status",
+      "question_uz": "Hozirda ishlaysizmi?",
+      "scope": "COMMON",
+      "condition": "AUTHORIZED_APPEAL_ONLY; ASK_IF_MISSING"
+    },
+    {
+      "id": "DISABILITY",
+      "field": "applicant.disability_status",
+      "question_uz": "Nogironlik maqomingiz mavjudmi? Javob bermasligingiz ham mumkin.",
+      "scope": "COMMON",
+      "condition": "SENSITIVE_DATA_AUTHORIZED_ONLY; ASK_IF_MISSING"
+    },
+    {
+      "id": "PREVIOUS",
+      "field": "previous_appeal.has_previous_appeal",
+      "question_uz": "Ushbu masala yuzasidan avval biror tashkilotga murojaat qilganmisiz?",
+      "scope": "COMMON",
+      "condition": "APPEAL_ONLY; ASK_IF_MISSING"
+    },
+    {
+      "id": "PREV_ORG",
+      "field": "previous_appeal.organization_name",
+      "question_uz": "Qaysi tashkilotga murojaat qilgansiz?",
+      "scope": "COMMON",
+      "condition": "PREVIOUS_APPEAL_TRUE; ASK_IF_MISSING"
+    },
+    {
+      "id": "PREV_DATE",
+      "field": "previous_appeal.appeal_date",
+      "question_uz": "Qachon murojaat qilgansiz?",
+      "scope": "COMMON",
+      "condition": "PREVIOUS_APPEAL_TRUE; ASK_IF_MISSING"
+    },
+    {
+      "id": "PREV_RESPONSE",
+      "field": "previous_appeal.response_received",
+      "question_uz": "Murojaatingizga javob berildimi?",
+      "scope": "COMMON",
+      "condition": "PREVIOUS_APPEAL_TRUE; ASK_IF_MISSING"
+    },
+    {
+      "id": "PREV_DOCS",
+      "field": "previous_appeal.supporting_documents_available",
+      "question_uz": "Avvalgi murojaatingizni tasdiqlovchi hujjatlar mavjudmi?",
+      "scope": "COMMON",
+      "condition": "PREVIOUS_APPEAL_TRUE; ASK_IF_MISSING"
+    }
+  ]
+}

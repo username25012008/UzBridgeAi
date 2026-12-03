@@ -1,0 +1,7 @@
+[bridge]
+portal_url = http://192.168.1.20:8000
+voice_url = http://192.168.1.20:8001
+user = operator
+password = REPLACE_WITH_OPERATOR_PASSWORD
+pending_dir = /var/spool/asterisk/uzbridge-pending
+operator_channel = PJSIP/1001
